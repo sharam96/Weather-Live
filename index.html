@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherSphere | Premium Weather Experience</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/869/869869.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <!-- Particle Canvas Background -->
+  <canvas id="particleCanvas"></canvas>
+  
+  <!-- Floating Glass Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="container">
+    <div class="weather-dashboard">
+      <!-- Sidebar with time info -->
+      <div class="sidebar glass-morph">
+        <div class="time-section">
+          <div class="time" id="currentTime">--:--</div>
+          <div class="date" id="currentDate">---, -- ---- ----</div>
+        </div>
+        
+        <div class="quote-section">
+          <i class="fas fa-quote-right quote-icon"></i>
+          <p id="weatherQuote">The weather is a canvas for the sky's mood.</p>
+        </div>
+        
+        <div class="suggestion-section">
+          <h4><i class="fas fa-lightbulb"></i> Pro Tip</h4>
+          <p id="weatherSuggestion">Enter a city to get started</p>
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="main-content">
+        <!-- Animated Header -->
+        <div class="dynamic-header">
+          <div class="logo">
+            <i class="fas fa-cloud-moon"></i>
+            <span>WeatherSphere</span>
+          </div>
+          <div class="header-glow"></div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-container">
+          <div class="search-wrapper">
+            <i class="fas fa-map-marker-alt search-icon"></i>
+            <input 
+              type="text" 
+              id="cityInput" 
+              placeholder="Search for a city..." 
+              autocomplete="off"
+              class="glass-input"
+            >
+            <button onclick="getWeather()" class="search-btn">
+              <span>Search</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="search-suggestions" id="searchSuggestions"></div>
+        </div>
+
+        <!-- Dynamic Weather Result Area -->
+        <div id="result" class="result-area">
+          <!-- Initial Empty State -->
+          <div class="empty-state">
+            <div class="empty-animation">
+              <i class="fas fa-cloud-sun"></i>
+              <i class="fas fa-cloud"></i>
+              <i class="fas fa-cloud-rain"></i>
+            </div>
+            <h2>Ready to explore the weather?</h2>
+            <p>Search for any city to get detailed weather information</p>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
